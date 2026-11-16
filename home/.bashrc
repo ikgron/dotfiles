@@ -5,12 +5,6 @@ fi
 # Everything below is for interactive shells only
 [[ $- == *i* ]] || return 0
 
-# Load dotfiles
-for file in ~/.{exports,aliases}; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
-unset file
-
 # Case-insensitive globbing (used in pathname expansion)
 shopt -s nocaseglob
 
@@ -59,3 +53,9 @@ fi
 
 # Zoxide
 eval "$(zoxide init bash)"
+
+# Load dotfiles
+for file in ~/.{exports,aliases}; do
+    [[ -r "$file" && -f "$file" ]] && source "$file"
+done
+unset file
