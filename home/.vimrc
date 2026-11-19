@@ -30,7 +30,6 @@ set softtabstop=4
 set backspace=indent,eol,start
 set autoread
 set mouse=a
-set clipboard=unnamedplus
 
 " No swap/backup clutter
 set noswapfile
