@@ -19,7 +19,6 @@ clipboard-trim-trailing-spaces = true
 # macOS only:
 # Enable secure input and hide icon
 macos-auto-secure-input = true
-macos-secure-input-indication = false
 
 # Linux only:
 # Remove annoying close prompt

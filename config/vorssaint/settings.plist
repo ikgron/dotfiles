@@ -17,7 +17,7 @@
 		<key>appUpdatesNotify</key>
 		<true/>
 		<key>appUpdatesRules</key>
-		<string>[]</string>
+		<string>[{"name":"Safari Technology Preview","bundleID":"com.apple.SafariTechnologyPreview"}]</string>
 		<key>appVolumesArePositions</key>
 		<true/>
 		<key>audioPriorityDeviceNames</key>
@@ -340,7 +340,7 @@
 		<key>featureAvailable.scrollHorizontal</key>
 		<false/>
 		<key>featureAvailable.scrollInverter</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.scrollSpeed</key>
 		<false/>
 		<key>featureAvailable.scrollZoom</key>
@@ -356,7 +356,7 @@
 		<key>featureAvailable.superKey</key>
 		<false/>
 		<key>featureAvailable.switcher</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.textSnippets</key>
 		<false/>
 		<key>featureAvailable.uninstaller</key>
@@ -640,7 +640,7 @@
 		<key>monitorAlertBatteryTemperature</key>
 		<true/>
 		<key>monitorAlertBatteryTemperatureThreshold</key>
-		<integer>40</integer>
+		<integer>30</integer>
 		<key>monitorAlertCPU</key>
 		<true/>
 		<key>monitorAlertCPUTemperature</key>
@@ -648,7 +648,7 @@
 		<key>monitorAlertCPUTemperatureThreshold</key>
 		<integer>70</integer>
 		<key>monitorAlertCPUThreshold</key>
-		<integer>75</integer>
+		<integer>50</integer>
 		<key>monitorAlertCooldownMinutes</key>
 		<integer>15</integer>
 		<key>monitorAlertDisk</key>
@@ -860,7 +860,7 @@
 		<key>notchDismissNativeNotifications</key>
 		<false/>
 		<key>notchDisplay</key>
-		<string>automatic</string>
+		<string>pointer</string>
 		<key>notchDownloadsEnabled</key>
 		<true/>
 		<key>notchDragReveal</key>
@@ -880,7 +880,7 @@
 		<key>notchHideInCaptures</key>
 		<false/>
 		<key>notchHideInFullscreen</key>
-		<false/>
+		<true/>
 		<key>notchHideMenuBarGap</key>
 		<true/>
 		<key>notchHideTimerCountdown</key>
@@ -1002,7 +1002,7 @@
 		<key>notchShortcutEnabled</key>
 		<false/>
 		<key>notchShowInCaptures</key>
-		<true/>
+		<false/>
 		<key>notchShowPlayingMusic</key>
 		<true/>
 		<key>notchSilhouette</key>
@@ -1412,7 +1412,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"rotation":0,"text":"","size":0.3,"anchor":"bottomTrailing","opacity":0.4,"color":"white","kind":"none"}</string>
+		<string>{"kind":"none","opacity":0.4,"rotation":0,"color":"white","anchor":"bottomTrailing","text":"","size":0.3}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
@@ -1502,15 +1502,15 @@
 		<key>switcherAppRules</key>
 		<dict/>
 		<key>switcherAppearanceDelay</key>
-		<integer>100</integer>
+		<integer>0</integer>
 		<key>switcherCurrentDisplayOnly</key>
 		<false/>
 		<key>switcherCurrentSpaceOnly</key>
-		<false/>
+		<true/>
 		<key>switcherEnabled</key>
-		<false/>
+		<true/>
 		<key>switcherIconRowMode</key>
-		<false/>
+		<true/>
 		<key>switcherIgnoreHoverSelection</key>
 		<false/>
 		<key>switcherInstantSelection</key>
@@ -1524,7 +1524,7 @@
 		<key>switcherPreviewExcludedApps</key>
 		<array/>
 		<key>switcherPreviewSize</key>
-		<string>normal</string>
+		<string>xlarge</string>
 		<key>switcherScreenPlacement</key>
 		<string>pointer</string>
 		<key>switcherSearchPinEnabled</key>
@@ -1534,11 +1534,11 @@
 		<key>switcherShowFullscreenWindows</key>
 		<true/>
 		<key>switcherShowShortcutHints</key>
-		<true/>
+		<false/>
 		<key>switcherShowWindowlessFinder</key>
 		<true/>
 		<key>switcherSimpleMode</key>
-		<false/>
+		<true/>
 		<key>switcherTakeOverSystemShortcuts</key>
 		<false/>
 		<key>switcherTreatHiddenAppsLikeMinimized</key>
