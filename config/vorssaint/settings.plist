@@ -46,7 +46,7 @@
 			<string>com.objective-see.blockblock.helper</string>
 		</array>
 		<key>batteryLimitPercent</key>
-		<integer>10</integer>
+		<integer>20</integer>
 		<key>bluetoothSleepEnabled</key>
 		<true/>
 		<key>bluetoothSleepRestoreOnWake</key>
@@ -252,7 +252,7 @@
 		<key>featureAvailable.homebrew</key>
 		<true/>
 		<key>featureAvailable.keepAwake</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.keyboardDebounce</key>
 		<false/>
 		<key>featureAvailable.killProcess</key>
@@ -1418,7 +1418,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"size":0.3,"anchor":"bottomTrailing","kind":"none","rotation":0,"text":"","color":"white","opacity":0.4}</string>
+		<string>{"text":"","anchor":"bottomTrailing","rotation":0,"opacity":0.4,"size":0.3,"color":"white","kind":"none"}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
