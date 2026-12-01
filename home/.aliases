@@ -52,6 +52,9 @@ if command -v z &>/dev/null; then
     alias cd='z'
 fi
 
+# Convert mp4 to mp3
+alias mp3='function _mp3(){ ffmpeg -i "$1" -vn -b:a 320k "${1%.*}.mp3"; }; _mp3'
+
 # OS specific aliases
 if [[ "$OSTYPE" == darwin* ]]; then
     # Get macOS Software Updates and update Homebrew
