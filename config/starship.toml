@@ -8,9 +8,9 @@ disabled = false
 show_always = true
 
 [hostname]
-ssh_symbol = " "
+ssh_symbol = " "
 ssh_only = false
-format = "@ [$hostname](bold blue) "
+format = "@ [$hostname](bold blue)$ssh_symbol "
 trim_at = "."
 disabled = false
 

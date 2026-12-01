@@ -70,10 +70,9 @@ if [[ "$OSTYPE" == darwin* ]]; then
     alias stat='stat -x'
 
     # C
-    alias gcc='gcc-16'
-    alias g++='g++-16'
+    alias cc='gcc-16'
 
-    gccrun() {
+    ccrun() {
         gcc-16 -Wall -Wextra -Werror "$@" && ./a.out
     }
 fi
@@ -100,7 +99,7 @@ if [[ "$OSTYPE" == linux* ]]; then
     alias zed='zeditor'
 
     # C
-    gccrun() {
-        gcc -Wall -Wextra -Werror "$@" && ./a.out
+    ccrun() {
+        cc -Wall -Wextra -Werror "$@" && ./a.out
     }
 fi
