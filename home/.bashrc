@@ -19,13 +19,11 @@ HISTTIMEFORMAT='%F %T '
 
 # Setup for bash-completion@2 (macOS) / bash-completion (Linux)
 if [[ "$OSTYPE" == darwin* ]]; then
-    if [[ -s /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
+    [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]] &&
         . /opt/homebrew/etc/profile.d/bash_completion.sh
-    fi
 elif [[ "$OSTYPE" == linux* ]]; then
-    if [[ -r /usr/share/bash-completion/bash_completion ]]; then
+    [[ -r /usr/share/bash-completion/bash_completion ]] &&
         . /usr/share/bash-completion/bash_completion
-    fi
 fi
 
 # Load Git completion

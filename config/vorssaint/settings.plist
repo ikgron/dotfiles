@@ -53,6 +53,8 @@
 		<true/>
 		<key>brightnessControlEnabled</key>
 		<false/>
+		<key>brightnessDisplayNames</key>
+		<dict/>
 		<key>brightnessKeyStep</key>
 		<string>standard</string>
 		<key>brightnessKeysEnabled</key>
@@ -135,8 +137,16 @@
 		<false/>
 		<key>commandBarDisabledSources</key>
 		<string></string>
+		<key>commandBarEmojiApprovedShortcut</key>
+		<string></string>
+		<key>commandBarEmojiShortcut</key>
+		<string>control+command:49</string>
+		<key>commandBarEmojiShortcutEnabled</key>
+		<false/>
 		<key>commandBarEmojiSkinTone</key>
 		<string></string>
+		<key>commandBarEmojiTileSize</key>
+		<string>medium</string>
 		<key>commandBarFileIgnores</key>
 		<string></string>
 		<key>commandBarHidden</key>
@@ -216,7 +226,7 @@
 		<key>featureAvailable.autoQuit</key>
 		<true/>
 		<key>featureAvailable.bluetoothSleep</key>
-		<true/>
+		<false/>
 		<key>featureAvailable.brightness</key>
 		<false/>
 		<key>featureAvailable.cameraPreview</key>
@@ -245,6 +255,8 @@
 		<false/>
 		<key>featureAvailable.finderCutPaste</key>
 		<true/>
+		<key>featureAvailable.finderNewFile</key>
+		<false/>
 		<key>featureAvailable.finderRename</key>
 		<false/>
 		<key>featureAvailable.focusFollowsMouse</key>
@@ -252,7 +264,7 @@
 		<key>featureAvailable.homebrew</key>
 		<true/>
 		<key>featureAvailable.keepAwake</key>
-		<true/>
+		<false/>
 		<key>featureAvailable.keyboardDebounce</key>
 		<false/>
 		<key>featureAvailable.killProcess</key>
@@ -292,7 +304,7 @@
 		<key>featureAvailable.notch</key>
 		<true/>
 		<key>featureAvailable.notchAccessories</key>
-		<true/>
+		<false/>
 		<key>featureAvailable.notchAgents</key>
 		<false/>
 		<key>featureAvailable.notchCalendar</key>
@@ -302,7 +314,7 @@
 		<key>featureAvailable.notchGestures</key>
 		<false/>
 		<key>featureAvailable.notchLiveEqualizer</key>
-		<true/>
+		<false/>
 		<key>featureAvailable.notchLyrics</key>
 		<true/>
 		<key>featureAvailable.notchMascot</key>
@@ -340,7 +352,7 @@
 		<key>featureAvailable.scrollHorizontal</key>
 		<false/>
 		<key>featureAvailable.scrollInverter</key>
-		<true/>
+		<false/>
 		<key>featureAvailable.scrollSpeed</key>
 		<false/>
 		<key>featureAvailable.scrollZoom</key>
@@ -375,6 +387,14 @@
 		<true/>
 		<key>finderCutPasteShowHUD</key>
 		<false/>
+		<key>finderNewFileCustomItems</key>
+		<string>[]</string>
+		<key>finderNewFileEnabled</key>
+		<true/>
+		<key>finderNewFileItems</key>
+		<string>[{"suffix":"txt","builtIn":"txt","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000001","useBuiltInContent":true,"enabled":true},{"suffix":"md","builtIn":"md","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000002","useBuiltInContent":true,"enabled":true},{"suffix":"json","builtIn":"json","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000003","useBuiltInContent":true,"enabled":false},{"suffix":"docx","builtIn":"docx","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000004","useBuiltInContent":true,"enabled":false},{"suffix":"xlsx","builtIn":"xlsx","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000005","useBuiltInContent":true,"enabled":false},{"suffix":"pptx","builtIn":"pptx","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000006","useBuiltInContent":true,"enabled":false},{"suffix":"pages","builtIn":"pages","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000007","useBuiltInContent":true,"enabled":false},{"suffix":"numbers","builtIn":"numbers","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000008","useBuiltInContent":true,"enabled":false},{"suffix":"key","builtIn":"key","title":"","filename":"Untitled","id":"00000000-0000-4000-8000-000000000009","useBuiltInContent":true,"enabled":false},{"suffix":"sh","id":"D37D3C68-E8BB-4E8A-83D9-ADF6BB35AFD7","filename":"Untitled","title":"Shell Script"}]</string>
+		<key>finderNewFileKinds</key>
+		<string>txt,md,docx,xlsx,pptx</string>
 		<key>finderPasteImageAsFile</key>
 		<true/>
 		<key>finderRenameEnabled</key>
@@ -454,7 +474,7 @@
 		<key>killProcessSortBy</key>
 		<string>cpu</string>
 		<key>lastUpdateIntroVersion</key>
-		<string>3.4.5</string>
+		<string>3.4.6</string>
 		<key>launchAtLoginWanted</key>
 		<true/>
 		<key>linearScrollEnabled</key>
@@ -827,6 +847,8 @@
 		<false/>
 		<key>notchCalendarExcluded</key>
 		<array/>
+		<key>notchCalendarJoinButton</key>
+		<false/>
 		<key>notchCalendarTimeLeft</key>
 		<false/>
 		<key>notchCalendarWeekNumbers</key>
@@ -851,6 +873,8 @@
 		<true/>
 		<key>notchCloseDelay</key>
 		<real>0.17999999999999999</real>
+		<key>notchCloseOnPointerExit</key>
+		<false/>
 		<key>notchCommandBar</key>
 		<true/>
 		<key>notchCommandBarStyle</key>
@@ -858,7 +882,7 @@
 		<key>notchControlOrder</key>
 		<string></string>
 		<key>notchCoversMenus</key>
-		<true/>
+		<false/>
 		<key>notchCustomHeight</key>
 		<real>480</real>
 		<key>notchCustomWidth</key>
@@ -880,7 +904,7 @@
 		<key>notchHiddenControls</key>
 		<string>commandBar,keyboardLight,microphone,panel,recording,screenshot,speedTest</string>
 		<key>notchHiddenModules</key>
-		<string>agents,calendar,system</string>
+		<string>agents,calendar</string>
 		<key>notchHiddenShowsActivity</key>
 		<false/>
 		<key>notchHideInCaptures</key>
@@ -915,6 +939,8 @@
 		<true/>
 		<key>notchKeyboardLightControlHidden</key>
 		<true/>
+		<key>notchLevelBelow</key>
+		<false/>
 		<key>notchLiquidGlassEnabled</key>
 		<false/>
 		<key>notchLiveEqualizer</key>
@@ -989,12 +1015,16 @@
 		<data>
 		eyJidXR0b25zIjpbeyJhY3Rpb25JRCI6ImV4cGxvcmUiLCJpZCI6IjAwMDAw
 		MDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMSIsImxhYmVsIjoiIiwi
-		c2lkZSI6ImxlZnQifSx7ImFjdGlvbklEIjoic2V0dGluZ3MiLCJpZCI6IjAw
-		MDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwNCIsImxhYmVsIjoi
-		Iiwic2lkZSI6InJpZ2h0In1dLCJ2ZXJzaW9uIjoxfQ==
+		c2lkZSI6ImxlZnQifV0sInZlcnNpb24iOjF9
 		</data>
 		<key>notchQuickPanel</key>
 		<true/>
+		<key>notchRestingGlass</key>
+		<false/>
+		<key>notchRestingGlassFrost</key>
+		<real>1</real>
+		<key>notchRestingGlassTint</key>
+		<real>0.34999999999999998</real>
 		<key>notchReturnHome</key>
 		<false/>
 		<key>notchScratchpad</key>
@@ -1166,7 +1196,7 @@
 		<key>panelUtilityUninstaller</key>
 		<true/>
 		<key>panelUtilityWindowLayout</key>
-		<true/>
+		<false/>
 		<key>pastePlainEnabled</key>
 		<true/>
 		<key>pastePlainShortcut</key>
@@ -1301,6 +1331,12 @@
 		<false/>
 		<key>screenOCRShowCaptureMenuOnShortcut</key>
 		<true/>
+		<key>screenQRShortcut</key>
+		<string>control+option+command:11</string>
+		<key>screenQRShortcutEnabled</key>
+		<false/>
+		<key>screenQRShowCaptureMenuOnShortcut</key>
+		<false/>
 		<key>screenshotAddToShelf</key>
 		<false/>
 		<key>screenshotAnnotationShadows</key>
@@ -1418,7 +1454,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"text":"","anchor":"bottomTrailing","rotation":0,"opacity":0.4,"size":0.3,"color":"white","kind":"none"}</string>
+		<string>{"color":"white","size":0.3,"opacity":0.4,"kind":"none","text":"","rotation":0,"anchor":"bottomTrailing"}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
@@ -1455,6 +1491,8 @@
 		<true/>
 		<key>shelfShakeToOpen</key>
 		<true/>
+		<key>shelfShiftToOpen</key>
+		<false/>
 		<key>shelfShortcut</key>
 		<string>control+option+command:2</string>
 		<key>shelfShortcutAddsFinderSelection</key>
@@ -1500,7 +1538,7 @@
 		<key>superKeySource</key>
 		<string>capsLock</string>
 		<key>supportUpdateIntroVersion</key>
-		<string>3.4.5-support</string>
+		<string>3.4.6-support</string>
 		<key>switcherAllWindowsShortcut</key>
 		<string>option:48</string>
 		<key>switcherAllWindowsShortcutEnabled</key>
@@ -1708,7 +1746,7 @@
 		<key>windowLayoutShortcutsEnabled</key>
 		<true/>
 		<key>windowLayoutSideRepeatCyclesThirds</key>
-		<false/>
+		<true/>
 		<key>windowLayoutWindowGap</key>
 		<integer>0</integer>
 		<key>windowMaximizeEnabled</key>
@@ -1718,10 +1756,10 @@
 		<key>windowPreviewExcludedApps</key>
 		<array/>
 		<key>windowReserveStageManagerSpace</key>
-		<false/>
+		<true/>
 	</dict>
 	<key>vorssaintBackupAppVersion</key>
-	<string>3.4.5</string>
+	<string>3.4.6</string>
 	<key>vorssaintBackupVersion</key>
 	<integer>1</integer>
 </dict>
