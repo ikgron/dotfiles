@@ -8,14 +8,23 @@ source "$DOTFILES_DIR/scripts/lib.sh"
 shared_setup "$DOTFILES_DIR"
 
 # Set variables
-WIREPLUMBER_CONFIG_DEST="$HOME/.config/wireplumber/wireplumber.conf.d/51-audio.conf"
 UDEV_CONFIG_DEST="/etc/udev/hwdb.d/99-keyboard.hwdb"
 BASH_PATH="$(command -v bash)"
 CURRENT_SHELL="$(getent passwd "$USER" | cut -d: -f7)"
 
-# Symlink wireplumber settings and restart wireplumber
-mkdir -p -- "$(dirname "$WIREPLUMBER_CONFIG_DEST")"
-ln -sfv -- "$DOTFILES_DIR/linux/config/wireplumber/wireplumber.conf.d/51-audio.conf" "$WIREPLUMBER_CONFIG_DEST"
+# Symlink files in linux/config/* to ~/.config
+CONFIG_SRC="$DOTFILES_DIR/linux/config"
+CONFIG_DEST="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+while IFS= read -r -d '' src; do
+    rel="${src#"$CONFIG_SRC"/}"
+    dest="$CONFIG_DEST/$rel"
+
+    mkdir -p -- "$(dirname -- "$dest")"
+    ln -sfv -- "$src" "$dest"
+done < <(find "$CONFIG_SRC" -type f -print0)
+
+# Restart wireplumber
 systemctl --user try-restart wireplumber.service || true
 
 # Symlink udev hwdb rules
@@ -30,7 +39,7 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=input
 
 # Change shell to bash (CachyOS defaults to fish)
-if [[ "$CURRENT_SHELL" != "$BASH_PATH" ]]; then
+if [[ "$(realpath "$CURRENT_SHELL")" != "$(realpath "$BASH_PATH")" ]]; then
     chsh -s "$BASH_PATH"
     read -rp "Reboot now? (y/n): " confirm
     if [[ "$confirm" =~ ^[Yy]$ ]]; then
