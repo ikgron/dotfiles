@@ -1,11 +1,11 @@
 theme = Atom One Dark
 
-# Set font and font size
+# Font settings
 font-family = "FiraCode Nerd Font Mono"
 font-style = bold
 font-size = 18
 
-# Set window settings
+# Window settings
 window-padding-x = 5
 window-padding-y = 5
 window-padding-balance = true
@@ -17,7 +17,6 @@ copy-on-select = clipboard
 clipboard-trim-trailing-spaces = true
 
 # macOS only:
-# Enable secure input and hide icon
 macos-auto-secure-input = true
 
 # Linux only:

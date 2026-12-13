@@ -1,25 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if ! command -v prettier >/dev/null 2>&1 || ! command -v shfmt >/dev/null 2>&1; then
-    echo "Missing dependency"
-    exit 1
-fi
+for tool in prettier shfmt; do
+    if ! command -v "$tool" &>/dev/null; then
+        echo "Missing dependency: $tool" >&2
+        exit 1
+    fi
+done
 
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
-# Format supported files with Prettier.
 prettier . --write --ignore-unknown
 
-# Format shell scripts and Bash dotfiles with 4 spaces.
-find . -path './.git' -prune -o -type f \( \
-    -name '*.sh' \
-    -o -name '*.bash' \
-    -o -name '.aliases' \
-    -o -name '.bash_profile' \
-    -o -name '.bashrc' \
-    -o -name '.exports' \
-    -o -name '.bash_prompt' \
+find . -path "./.git" -prune -o -type f \( \
+    -name "*.sh" -o -name "*.bash" -o -name ".bash*" -o -name ".aliases" -o -name ".exports" \
     \) -exec shfmt -ln bash -i 4 -w {} +
 
 echo "Formatted!"

@@ -29,34 +29,23 @@ sudo pacman -S --needed --noconfirm \
 
 # Fonts
 FONTS=("FiraCode")
-FONT_DIR="$HOME/.local/share/fonts"
+FONTS_DIR="$HOME/.local/share/fonts"
+NERD_FONTS_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
 
-mkdir -p "$FONT_DIR"
+for font in "${FONTS[@]}"; do
+    font_dir="$FONTS_DIR/$font"
 
-for FONT_NAME in "${FONTS[@]}"; do
-
-    if find "$FONT_DIR/$FONT_NAME" \
-        -type f \
-        \( -name '*.ttf' -o -name '*.otf' \) \
-        -print -quit 2>/dev/null | grep -q .; then
-
-        echo "$FONT_NAME already installed."
+    if compgen -G "$font_dir/*.[ot]tf" >/dev/null; then
+        echo "$font already installed."
         continue
     fi
 
-    mkdir -p "$FONT_DIR/$FONT_NAME"
-
-    curl -fL \
-        "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$FONT_NAME.zip" \
-        -o "/tmp/$FONT_NAME.zip"
-
-    unzip -q -o \
-        "/tmp/$FONT_NAME.zip" \
-        -d "$FONT_DIR/$FONT_NAME"
-
-    rm -f "/tmp/$FONT_NAME.zip"
-
-    echo "$FONT_NAME installed."
+    zip="$(mktemp)"
+    curl -fL "$NERD_FONTS_URL/$font.zip" -o "$zip"
+    mkdir -p "$font_dir"
+    unzip -qo "$zip" -d "$font_dir"
+    rm -f "$zip"
+    echo "$font installed."
 done
 
 fc-cache -f

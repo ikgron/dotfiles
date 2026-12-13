@@ -1,48 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Get location of this repo
 DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-
 source "$DOTFILES_DIR/scripts/lib.sh"
 shared_setup "$DOTFILES_DIR"
 
-# Set variables
-UDEV_CONFIG_DEST="/etc/udev/hwdb.d/99-keyboard.hwdb"
-BASH_PATH="$(command -v bash)"
-CURRENT_SHELL="$(getent passwd "$USER" | cut -d: -f7)"
-
-# Symlink files in linux/config/* to ~/.config
-CONFIG_SRC="$DOTFILES_DIR/linux/config"
-CONFIG_DEST="${XDG_CONFIG_HOME:-$HOME/.config}"
-
-while IFS= read -r -d '' src; do
-    rel="${src#"$CONFIG_SRC"/}"
-    dest="$CONFIG_DEST/$rel"
-
-    mkdir -p -- "$(dirname -- "$dest")"
-    ln -sfv -- "$src" "$dest"
-done < <(find "$CONFIG_SRC" -type f -print0)
-
-# Restart wireplumber
+# Config files
+link_files "$DOTFILES_DIR/linux/config" "${XDG_CONFIG_HOME:-$HOME/.config}"
 systemctl --user try-restart wireplumber.service || true
 
-# Symlink udev hwdb rules
-sudo mkdir -p -- "$(dirname "$UDEV_CONFIG_DEST")"
-sudo ln -sfv \
-    "$DOTFILES_DIR/linux/system/udev/hwdb.d/99-keyboard.hwdb" \
-    "$UDEV_CONFIG_DEST"
+# Keyboard remap
+hwdb_src="$DOTFILES_DIR/linux/system/udev/hwdb.d/99-keyboard.hwdb"
+hwdb_dest="/etc/udev/hwdb.d/99-keyboard.hwdb"
 
-# Reload udev hwdb
+sudo mkdir -p -- "$(dirname -- "$hwdb_dest")"
+sudo ln -sfv -- "$hwdb_src" "$hwdb_dest"
 sudo systemd-hwdb update
 sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=input
 
-# Change shell to bash (CachyOS defaults to fish)
-if [[ "$(realpath "$CURRENT_SHELL")" != "$(realpath "$BASH_PATH")" ]]; then
-    chsh -s "$BASH_PATH"
-    read -rp "Reboot now? (y/n): " confirm
-    if [[ "$confirm" =~ ^[Yy]$ ]]; then
+# Login shell (CachyOS defaults to fish)
+bash_path="$(command -v bash)"
+login_shell="$(getent passwd "$USER" | cut -d: -f7)"
+
+if [[ "$(realpath "$login_shell")" != "$(realpath "$bash_path")" ]]; then
+    chsh -s "$bash_path"
+    if ask "Reboot now?"; then
         sudo reboot
     fi
 fi

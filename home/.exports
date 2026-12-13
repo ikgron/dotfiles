@@ -1,23 +1,23 @@
 # Set default editor and visual editor
-export EDITOR=vim
+export EDITOR="vim"
 export VISUAL="nano"
 
 # Increase Bash history size. Allow 32³ entries; default is 500.
-export HISTSIZE='32768'
+export HISTSIZE="32768"
 export HISTFILESIZE="$HISTSIZE"
 
 # Omit duplicates and commands that begin with a space from history.
-export HISTCONTROL='ignoreboth'
+export HISTCONTROL="ignoreboth"
 
 # Avoid issues with `gpg` as installed via Homebrew. https://stackoverflow.com/a/42265848/96656
 GPG_TTY="$(tty)"
 export GPG_TTY
 
 # Hide the “default interactive shell is now zsh” warning on macOS.
-export BASH_SILENCE_DEPRECATION_WARNING=1
+export BASH_SILENCE_DEPRECATION_WARNING="1"
 
 # Don’t clear the screen after quitting a manual page.
-export MANPAGER='less -X'
+export MANPAGER="less -X"
 
 # Highlighting inside manpages and elsewhere
 LESS_TERMCAP_md="$(printf '\e[01;34m')" # Enter double-bright mode – bold, blue
@@ -28,7 +28,7 @@ LESS_TERMCAP_ue="$(printf '\e[0m')"     # Leave underline mode
 LESS_TERMCAP_us="$(printf '\e[04;32m')" # Enter underline mode – green
 export LESS_TERMCAP_md LESS_TERMCAP_me LESS_TERMCAP_se LESS_TERMCAP_so LESS_TERMCAP_ue LESS_TERMCAP_us
 
-export MANROFFOPT='-c'
+export MANROFFOPT="-c"
 
 # For `zed` command (Linux only)
 export PATH="$HOME/.local/bin:$PATH"

@@ -12,7 +12,6 @@ alias dm='cd ~/Documents'
 alias dt='cd ~/Desktop'
 alias p='cd ~/Projects'
 
-# Git
 alias g='git'
 
 # Actually clear terminal
@@ -35,10 +34,10 @@ else
     alias la='ls -GFA'
 fi
 
-# Enable aliases to be sudo’ed
+# Allow aliases to be sudo’ed
 alias sudo='sudo '
 
-# Reload the shell
+# Reload shell
 alias reload='source ~/.bash_profile'
 
 # Print each PATH entry on a separate line
@@ -46,8 +45,9 @@ alias path='tr ":" "\n" <<< "$PATH"'
 
 # Fastfetch
 alias fff='cls && printf "\n\n" && fastfetch'
-alias ff='cls && fastfetch -c ~/.config/fastfetch/launch.jsonc'
+alias ff='cls && fastfetch -c ~/.config/fastfetch/simple.jsonc'
 
+# Zoxide
 if command -v z &>/dev/null; then
     alias cd='z'
 fi
@@ -77,6 +77,7 @@ if [[ "$OSTYPE" == darwin* ]]; then
     }
 fi
 
+# Arch only
 if [[ "$OSTYPE" == linux* ]]; then
     # Update packages and clean up orphaned dependencies
     function update {
