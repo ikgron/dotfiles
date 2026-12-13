@@ -46,7 +46,6 @@ if command -v dockutil &>/dev/null; then
     dockutil --no-restart --add "/System/Applications/System Settings.app"
     dockutil --no-restart --add "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app"
     dockutil --no-restart --add "/Applications/LibreWolf.app"
-    dockutil --no-restart --add "/Applications/Mullvad Browser.app"
     dockutil --no-restart --add "/System/Applications/Music.app"
     dockutil --no-restart --add "/Applications/Zed.app"
     dockutil --no-restart --add "/Applications/VSCodium.app"

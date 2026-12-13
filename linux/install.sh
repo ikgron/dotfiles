@@ -16,6 +16,7 @@ sudo pacman -S --needed --noconfirm \
     librewolf \
     mullvad-browser-bin \
     openrgb \
+    prismlauncher \
     protonup-qt \
     proton-vpn-gtk-app \
     starship \
@@ -23,7 +24,8 @@ sudo pacman -S --needed --noconfirm \
     unzip \
     vesktop-bin \
     vscodium \
-    zed
+    zed \
+    zoxide
 
 # Fonts
 FONTS=("FiraCode")
