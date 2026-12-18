@@ -45,4 +45,9 @@ shared_setup() {
     if command -v codium &>/dev/null && ask "Set up VSCodium settings and extensions now?"; then
         bash "$dotfiles_dir/vscodium/vscodium.sh"
     fi
+
+    # https://github.com/Sothcheat/zed-code-runner
+    if (command -v zed &>/dev/null || command -v zeditor &>/dev/null) && ask "Set up Zed code runner now?"; then
+        curl -fsSL https://raw.githubusercontent.com/Sothcheat/zed-code-runner/main/install.sh | bash
+    fi
 }

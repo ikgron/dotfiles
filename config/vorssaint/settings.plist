@@ -220,7 +220,7 @@
 		<key>fanControlResume</key>
 		<false/>
 		<key>featureAvailable.appUpdates</key>
-		<true/>
+		<false/>
 		<key>featureAvailable.audioPriority</key>
 		<false/>
 		<key>featureAvailable.autoQuit</key>
@@ -262,7 +262,7 @@
 		<key>featureAvailable.focusFollowsMouse</key>
 		<false/>
 		<key>featureAvailable.homebrew</key>
-		<true/>
+		<false/>
 		<key>featureAvailable.keepAwake</key>
 		<false/>
 		<key>featureAvailable.keyboardDebounce</key>
@@ -380,7 +380,7 @@
 		<key>featureAvailable.windowLayout</key>
 		<true/>
 		<key>featureAvailable.windowMaximizer</key>
-		<false/>
+		<true/>
 		<key>featuresOnboardingVersion</key>
 		<integer>4</integer>
 		<key>finderCutPasteEnabled</key>
@@ -1454,7 +1454,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"color":"white","size":0.3,"opacity":0.4,"kind":"none","text":"","rotation":0,"anchor":"bottomTrailing"}</string>
+		<string>{"rotation":0,"size":0.3,"color":"white","anchor":"bottomTrailing","kind":"none","opacity":0.4,"text":""}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
